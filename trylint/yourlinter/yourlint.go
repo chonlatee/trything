@@ -62,7 +62,8 @@ func (y *Yourlinter) run(pass *analysis.Pass) (any, error) {
 			case *ast.FuncDecl:
 				if x.Recv != nil && len(x.Recv.List) > 0 {
 					typeName := getReceiverTypeName(x.Recv.List[0].Type)
-					if x.Name.Name == "String" && typeName != "" {
+
+					if x.Name.Name == "LogInfo" && typeName != "" && len(x.Type.Params.List) == 0 && (x.Type.Results != nil && len(x.Type.Results.List) == 1 && x.Type.Results.List[0].Type.(*ast.Ident).Name == "string") {
 						hasString[typeName] = true
 					}
 				}
@@ -75,7 +76,7 @@ func (y *Yourlinter) run(pass *analysis.Pass) (any, error) {
 
 	for name, found := range hasString {
 		if !found {
-			pass.Reportf(structPos[name], "struct %s is missing a String() method", name)
+			pass.Reportf(structPos[name], "struct %s is missing a `LogInfo` method with return type `string`", name)
 		}
 	}
 

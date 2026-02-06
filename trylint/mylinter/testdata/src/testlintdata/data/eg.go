@@ -19,3 +19,7 @@ func set() bool { // want `private function 'set' have bool value must start wit
 func foo() int {
 	return 1
 }
+
+func isReady() bool {
+	return true
+}
