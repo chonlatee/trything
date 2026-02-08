@@ -55,6 +55,10 @@ func (m *MyLinter) run(pass *analysis.Pass) (any, error) {
 
 			returnCount := 0
 
+			if fnName == "init" || fnName == "main" {
+				return true
+			}
+
 			if fn.Type.Results != nil {
 				for _, field := range fn.Type.Results.List {
 					if len(field.Names) == 0 {

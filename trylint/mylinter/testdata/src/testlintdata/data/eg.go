@@ -23,3 +23,13 @@ func foo() int {
 func isReady() bool {
 	return true
 }
+
+type tt string
+
+func (t tt) notValidBool() bool { // want `private function 'notValidBool' have bool value must start with 'is'`
+	return true
+}
+
+func (t tt) notValid() (int, error) { // want `private function 'notValid' have more than one value return must start with 'handle'`
+	return 0, nil
+}

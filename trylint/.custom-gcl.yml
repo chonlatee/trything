@@ -1,7 +1,8 @@
 version: v2.8.0
+name: mylint
 plugins:
-  - module: "trylint/mylinter"
-    path: "./mylinter"
+  - module: 'trylint/mylinter'
+    path: './mylinter'
 
-  - module: "trylint/yourlinter"
-    path: "./yourlinter"
+  - module: 'trylint/yourlinter'
+    path: './yourlinter'
