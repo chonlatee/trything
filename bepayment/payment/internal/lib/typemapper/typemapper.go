@@ -10,8 +10,8 @@ var pgxtype = map[string]string{
 	"pgtype.UUID":        "string",
 	"pgtype.Numeric":     "float64",
 	"pgtype.Timestamptz": "time.Time",
-	"pgtype.Bool":        "bool",
-	"pgtype.Text":        "string",
+	"pgtype.Bool":        "*bool",
+	"pgtype.Text":        "*string",
 }
 
 func PgxTypeMapper(src string) string {

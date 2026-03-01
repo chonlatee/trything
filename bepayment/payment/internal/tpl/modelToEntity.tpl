@@ -5,7 +5,7 @@ package entity
 {{- range getEntityList }}
 
 
-func {{ getModelName .}}ToEntity(input dbgen.{{ getEntityName .}}) (*{{ getEntityName .}}, error) {
+func {{ getModelName .}}ToEntity(input {{dbpkg}}.{{ getEntityName .}}) (*{{ getEntityName .}}, error) {
     v := &{{ getEntityName .}}{}
 {{- range $i, $f := getEntityFields .}}
 

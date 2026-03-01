@@ -11,6 +11,31 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const customer_CreateCustomer = `-- name: Customer_CreateCustomer :exec
+insert into customer (id, first_name, last_name, address, email, phone, updated_datetime, created_datetime) values ($1, $2, $3, $4, $5, $6, now(), now())
+`
+
+type Customer_CreateCustomerParams struct {
+	ID        pgtype.UUID
+	FirstName string
+	LastName  pgtype.Text
+	Address   string
+	Email     pgtype.Text
+	Phone     pgtype.Text
+}
+
+func (q *Queries) Customer_CreateCustomer(ctx context.Context, arg Customer_CreateCustomerParams) error {
+	_, err := q.db.Exec(ctx, customer_CreateCustomer,
+		arg.ID,
+		arg.FirstName,
+		arg.LastName,
+		arg.Address,
+		arg.Email,
+		arg.Phone,
+	)
+	return err
+}
+
 const customer_GetAll = `-- name: Customer_GetAll :many
 select id, first_name, last_name, address, email, phone, updated_datetime, created_datetime from customer offset $1 limit $2
 `
@@ -67,4 +92,29 @@ func (q *Queries) Customer_GetCustomerByID(ctx context.Context, id pgtype.UUID) 
 		&i.CreatedDatetime,
 	)
 	return i, err
+}
+
+const customer_UpdateCustomer = `-- name: Customer_UpdateCustomer :exec
+update customer set first_name = $2, last_name = $3, address = $4, email = $5, phone = $6, updated_datetime = now() where id = $1
+`
+
+type Customer_UpdateCustomerParams struct {
+	ID        pgtype.UUID
+	FirstName string
+	LastName  pgtype.Text
+	Address   string
+	Email     pgtype.Text
+	Phone     pgtype.Text
+}
+
+func (q *Queries) Customer_UpdateCustomer(ctx context.Context, arg Customer_UpdateCustomerParams) error {
+	_, err := q.db.Exec(ctx, customer_UpdateCustomer,
+		arg.ID,
+		arg.FirstName,
+		arg.LastName,
+		arg.Address,
+		arg.Email,
+		arg.Phone,
+	)
+	return err
 }
