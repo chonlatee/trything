@@ -7,182 +7,90 @@ import (
 	"github.com/chonlatee/payment/internal/lib/converter"
 )
 
-func LinkInfo_InsertLinksParamsToEntity(input dbgen.LinkInfo_InsertLinksParams) (*LinkInfo_InsertLinksParams, error) {
-	v := &LinkInfo_InsertLinksParams{}
+func Customer_GetAllParamsToEntity(input dbgen.Customer_GetAllParams) (*Customer_GetAllParams, error) {
+	v := &Customer_GetAllParams{}
 
-	r0, err0 := converter.PgtypeUUIDsToStrings(input.Ids)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.Ids = r0
+	v.Offset = input.Offset
 
-	v.Usernames = input.Usernames
-
-	r2, err2 := converter.PgtypeNumericsToFloat64s(input.Amounts)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amounts = r2
-
-	v.Links = input.Links
-
-	v.Descriptions = input.Descriptions
-
-	r5, err5 := converter.PgtypeTimestamptzsToTimes(input.Createddatetimes)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.Createddatetimes = r5
-
-	r6, err6 := converter.PgtypeTimestamptzsToTimes(input.Updateddatetimes)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.Updateddatetimes = r6
+	v.Limit = input.Limit
 
 	return v, nil
 }
 
-func LinkInfo_ListAllLinkRowToEntity(input dbgen.LinkInfo_ListAllLinkRow) (*LinkInfo_ListAllLinkRow, error) {
-	v := &LinkInfo_ListAllLinkRow{}
+func CustomerToEntity(input dbgen.Customer) (*Customer, error) {
+	v := &Customer{}
 
 	r0, err0 := converter.PgtypeUUIDToString(input.ID)
 	if err0 != nil {
 		return nil, err0
 	}
 	v.ID = r0
-
-	v.Username = input.Username
-
-	r2, err2 := converter.PgtypeNumericToFloat64(input.Amount)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amount = r2
-
-	v.Link = input.Link
-
-	r4, err4 := converter.PgtypeTextToString(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func LinkInfo_ListLinkByUsernameRowToEntity(input dbgen.LinkInfo_ListLinkByUsernameRow) (*LinkInfo_ListLinkByUsernameRow, error) {
-	v := &LinkInfo_ListLinkByUsernameRow{}
-
-	r0, err0 := converter.PgtypeUUIDToString(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	v.Username = input.Username
-
-	r2, err2 := converter.PgtypeNumericToFloat64(input.Amount)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amount = r2
-
-	v.Link = input.Link
-
-	r4, err4 := converter.PgtypeTextToString(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func LinkInfoToEntity(input dbgen.LinkInfo) (*LinkInfo, error) {
-	v := &LinkInfo{}
-
-	r0, err0 := converter.PgtypeUUIDToString(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	r1, err1 := converter.PgtypeNumericToFloat64(input.Amount)
-	if err1 != nil {
-		return nil, err1
-	}
-	v.Amount = r1
-
-	v.Username = input.Username
-
-	v.Link = input.Link
-
-	r4, err4 := converter.PgtypeTextToString(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func UserToEntity(input dbgen.User) (*User, error) {
-	v := &User{}
-
-	r0, err0 := converter.PgtypeUUIDToString(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	v.Username = input.Username
 
 	v.FirstName = input.FirstName
 
-	v.LastName = input.LastName
+	r2, err2 := converter.PgtypeTextToString(input.LastName)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.LastName = r2
 
-	r4, err4 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
+	v.Address = input.Address
+
+	r4, err4 := converter.PgtypeTextToString(input.Email)
 	if err4 != nil {
 		return nil, err4
 	}
-	v.CreatedDatetime = r4
+	v.Email = r4
+
+	r5, err5 := converter.PgtypeTextToString(input.Phone)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.Phone = r5
+
+	r6, err6 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.UpdatedDatetime = r6
+
+	r7, err7 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
+	if err7 != nil {
+		return nil, err7
+	}
+	v.CreatedDatetime = r7
+
+	return v, nil
+}
+
+func OrderToEntity(input dbgen.Order) (*Order, error) {
+	v := &Order{}
+
+	r0, err0 := converter.PgtypeUUIDToString(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	r1, err1 := converter.PgtypeUUIDToString(input.CustomerID)
+	if err1 != nil {
+		return nil, err1
+	}
+	v.CustomerID = r1
+
+	r2, err2 := converter.PgtypeUUIDToString(input.PaymentID)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.PaymentID = r2
+
+	v.ShipAddress = input.ShipAddress
+
+	r4, err4 := converter.PgtypeUUIDToString(input.ProductID)
+	if err4 != nil {
+		return nil, err4
+	}
+	v.ProductID = r4
 
 	r5, err5 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
 	if err5 != nil {
@@ -190,11 +98,97 @@ func UserToEntity(input dbgen.User) (*User, error) {
 	}
 	v.UpdatedDatetime = r5
 
+	r6, err6 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
 	return v, nil
 }
 
-func User_GetAllUsersParamsToEntity(input dbgen.User_GetAllUsersParams) (*User_GetAllUsersParams, error) {
-	v := &User_GetAllUsersParams{}
+func PaymentToEntity(input dbgen.Payment) (*Payment, error) {
+	v := &Payment{}
+
+	r0, err0 := converter.PgtypeUUIDToString(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	r1, err1 := converter.PgtypeUUIDToString(input.OrderID)
+	if err1 != nil {
+		return nil, err1
+	}
+	v.OrderID = r1
+
+	r2, err2 := converter.PgtypeUUIDToString(input.CustomerID)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.CustomerID = r2
+
+	r3, err3 := converter.PgtypeTextToString(input.PaymentStatus)
+	if err3 != nil {
+		return nil, err3
+	}
+	v.PaymentStatus = r3
+
+	r4, err4 := converter.PgtypeNumericToFloat64(input.PaymentAmount)
+	if err4 != nil {
+		return nil, err4
+	}
+	v.PaymentAmount = r4
+
+	r5, err5 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.UpdatedDatetime = r5
+
+	r6, err6 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
+	return v, nil
+}
+
+func ProductToEntity(input dbgen.Product) (*Product, error) {
+	v := &Product{}
+
+	r0, err0 := converter.PgtypeUUIDToString(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	v.Name = input.Name
+
+	v.Description = input.Description
+
+	v.Amount = input.Amount
+
+	v.Status = input.Status
+
+	r5, err5 := converter.PgtypeTimestamptzToTime(input.UpdatedDatetime)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.UpdatedDatetime = r5
+
+	r6, err6 := converter.PgtypeTimestamptzToTime(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
+	return v, nil
+}
+
+func Order_GetAllParamsToEntity(input dbgen.Order_GetAllParams) (*Order_GetAllParams, error) {
+	v := &Order_GetAllParams{}
 
 	v.Offset = input.Offset
 

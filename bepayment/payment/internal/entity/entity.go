@@ -4,56 +4,53 @@ package entity
 
 import "time"
 
-type LinkInfo_InsertLinksParams struct {
-	Ids              []string
-	Usernames        []string
-	Amounts          []float64
-	Links            []string
-	Descriptions     []string
-	Createddatetimes []time.Time
-	Updateddatetimes []time.Time
+type Customer_GetAllParams struct {
+	Offset int32
+	Limit  int32
 }
 
-type LinkInfo_ListAllLinkRow struct {
+type Customer struct {
 	ID              string
-	Username        string
-	Amount          float64
-	Link            string
-	Description     string
-	CreatedDatetime time.Time
-	UpdatedDatetime time.Time
-}
-
-type LinkInfo_ListLinkByUsernameRow struct {
-	ID              string
-	Username        string
-	Amount          float64
-	Link            string
-	Description     string
-	CreatedDatetime time.Time
-	UpdatedDatetime time.Time
-}
-
-type LinkInfo struct {
-	ID              string
-	Amount          float64
-	Username        string
-	Link            string
-	Description     string
-	CreatedDatetime time.Time
-	UpdatedDatetime time.Time
-}
-
-type User struct {
-	ID              string
-	Username        string
 	FirstName       string
 	LastName        string
-	CreatedDatetime time.Time
+	Address         string
+	Email           string
+	Phone           string
 	UpdatedDatetime time.Time
+	CreatedDatetime time.Time
 }
 
-type User_GetAllUsersParams struct {
+type Order struct {
+	ID              string
+	CustomerID      string
+	PaymentID       string
+	ShipAddress     string
+	ProductID       string
+	UpdatedDatetime time.Time
+	CreatedDatetime time.Time
+}
+
+type Payment struct {
+	ID              string
+	OrderID         string
+	CustomerID      string
+	PaymentStatus   string
+	PaymentAmount   float64
+	UpdatedDatetime time.Time
+	CreatedDatetime time.Time
+}
+
+type Product struct {
+	ID              string
+	Name            string
+	Description     string
+	Amount          int32
+	Status          string
+	UpdatedDatetime time.Time
+	CreatedDatetime time.Time
+}
+
+type Order_GetAllParams struct {
 	Offset int32
 	Limit  int32
 }

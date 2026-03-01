@@ -1,10 +1,19 @@
 version: "2"
 sql:
-  - engine: "postgresql"
-    queries: "./internal/sqlc/query/*.sql"
-    schema: "./internal/sqlc/schema/*.sql"
+  - schema: "./internal/sqlc/schema/customer.sql"
+    queries: "./internal/sqlc/query/customer.sql"
+    engine: "postgresql"
     gen:
       go:
-        package: "dbgen"
-        out: "./internal/dbgen"
+        package: "customerdb"
+        out: "./internal/infra/storage/sqlc/customerdb"
+        sql_package: "pgx/v5"
+
+  - schema: "./internal/sqlc/schema/order.sql"
+    queries: "./internal/sqlc/query/order.sql"
+    engine: "postgresql"
+    gen:
+      go:
+        package: "productdb"
+        out: "./internal/infra/storage/sqlc/orderdb"
         sql_package: "pgx/v5"

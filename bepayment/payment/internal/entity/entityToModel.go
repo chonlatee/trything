@@ -7,182 +7,90 @@ import (
 	"github.com/chonlatee/payment/internal/lib/converter"
 )
 
-func LinkInfo_InsertLinksParamsToModel(input LinkInfo_InsertLinksParams) (*dbgen.LinkInfo_InsertLinksParams, error) {
-	v := &dbgen.LinkInfo_InsertLinksParams{}
+func Customer_GetAllParamsToModel(input Customer_GetAllParams) (*dbgen.Customer_GetAllParams, error) {
+	v := &dbgen.Customer_GetAllParams{}
 
-	r0, err0 := converter.StringsToPgTypeUUIDs(input.Ids)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.Ids = r0
+	v.Offset = input.Offset
 
-	v.Usernames = input.Usernames
-
-	r2, err2 := converter.Float64sToPgTypeNumerics(input.Amounts)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amounts = r2
-
-	v.Links = input.Links
-
-	v.Descriptions = input.Descriptions
-
-	r5, err5 := converter.TimesToPgTypeTimes(input.Createddatetimes)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.Createddatetimes = r5
-
-	r6, err6 := converter.TimesToPgTypeTimes(input.Updateddatetimes)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.Updateddatetimes = r6
+	v.Limit = input.Limit
 
 	return v, nil
 }
 
-func LinkInfo_ListAllLinkRowToModel(input LinkInfo_ListAllLinkRow) (*dbgen.LinkInfo_ListAllLinkRow, error) {
-	v := &dbgen.LinkInfo_ListAllLinkRow{}
+func CustomerToModel(input Customer) (*dbgen.Customer, error) {
+	v := &dbgen.Customer{}
 
 	r0, err0 := converter.StringToPgtypeUUID(input.ID)
 	if err0 != nil {
 		return nil, err0
 	}
 	v.ID = r0
-
-	v.Username = input.Username
-
-	r2, err2 := converter.Float64ToPgtypeNumeric(input.Amount)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amount = r2
-
-	v.Link = input.Link
-
-	r4, err4 := converter.StringToPgtypeText(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func LinkInfo_ListLinkByUsernameRowToModel(input LinkInfo_ListLinkByUsernameRow) (*dbgen.LinkInfo_ListLinkByUsernameRow, error) {
-	v := &dbgen.LinkInfo_ListLinkByUsernameRow{}
-
-	r0, err0 := converter.StringToPgtypeUUID(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	v.Username = input.Username
-
-	r2, err2 := converter.Float64ToPgtypeNumeric(input.Amount)
-	if err2 != nil {
-		return nil, err2
-	}
-	v.Amount = r2
-
-	v.Link = input.Link
-
-	r4, err4 := converter.StringToPgtypeText(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func LinkInfoToModel(input LinkInfo) (*dbgen.LinkInfo, error) {
-	v := &dbgen.LinkInfo{}
-
-	r0, err0 := converter.StringToPgtypeUUID(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	r1, err1 := converter.Float64ToPgtypeNumeric(input.Amount)
-	if err1 != nil {
-		return nil, err1
-	}
-	v.Amount = r1
-
-	v.Username = input.Username
-
-	v.Link = input.Link
-
-	r4, err4 := converter.StringToPgtypeText(input.Description)
-	if err4 != nil {
-		return nil, err4
-	}
-	v.Description = r4
-
-	r5, err5 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
-	if err5 != nil {
-		return nil, err5
-	}
-	v.CreatedDatetime = r5
-
-	r6, err6 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
-	if err6 != nil {
-		return nil, err6
-	}
-	v.UpdatedDatetime = r6
-
-	return v, nil
-}
-
-func UserToModel(input User) (*dbgen.User, error) {
-	v := &dbgen.User{}
-
-	r0, err0 := converter.StringToPgtypeUUID(input.ID)
-	if err0 != nil {
-		return nil, err0
-	}
-	v.ID = r0
-
-	v.Username = input.Username
 
 	v.FirstName = input.FirstName
 
-	v.LastName = input.LastName
+	r2, err2 := converter.StringToPgtypeText(input.LastName)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.LastName = r2
 
-	r4, err4 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
+	v.Address = input.Address
+
+	r4, err4 := converter.StringToPgtypeText(input.Email)
 	if err4 != nil {
 		return nil, err4
 	}
-	v.CreatedDatetime = r4
+	v.Email = r4
+
+	r5, err5 := converter.StringToPgtypeText(input.Phone)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.Phone = r5
+
+	r6, err6 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.UpdatedDatetime = r6
+
+	r7, err7 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
+	if err7 != nil {
+		return nil, err7
+	}
+	v.CreatedDatetime = r7
+
+	return v, nil
+}
+
+func OrderToModel(input Order) (*dbgen.Order, error) {
+	v := &dbgen.Order{}
+
+	r0, err0 := converter.StringToPgtypeUUID(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	r1, err1 := converter.StringToPgtypeUUID(input.CustomerID)
+	if err1 != nil {
+		return nil, err1
+	}
+	v.CustomerID = r1
+
+	r2, err2 := converter.StringToPgtypeUUID(input.PaymentID)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.PaymentID = r2
+
+	v.ShipAddress = input.ShipAddress
+
+	r4, err4 := converter.StringToPgtypeUUID(input.ProductID)
+	if err4 != nil {
+		return nil, err4
+	}
+	v.ProductID = r4
 
 	r5, err5 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
 	if err5 != nil {
@@ -190,11 +98,97 @@ func UserToModel(input User) (*dbgen.User, error) {
 	}
 	v.UpdatedDatetime = r5
 
+	r6, err6 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
 	return v, nil
 }
 
-func User_GetAllUsersParamsToModel(input User_GetAllUsersParams) (*dbgen.User_GetAllUsersParams, error) {
-	v := &dbgen.User_GetAllUsersParams{}
+func PaymentToModel(input Payment) (*dbgen.Payment, error) {
+	v := &dbgen.Payment{}
+
+	r0, err0 := converter.StringToPgtypeUUID(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	r1, err1 := converter.StringToPgtypeUUID(input.OrderID)
+	if err1 != nil {
+		return nil, err1
+	}
+	v.OrderID = r1
+
+	r2, err2 := converter.StringToPgtypeUUID(input.CustomerID)
+	if err2 != nil {
+		return nil, err2
+	}
+	v.CustomerID = r2
+
+	r3, err3 := converter.StringToPgtypeText(input.PaymentStatus)
+	if err3 != nil {
+		return nil, err3
+	}
+	v.PaymentStatus = r3
+
+	r4, err4 := converter.Float64ToPgtypeNumeric(input.PaymentAmount)
+	if err4 != nil {
+		return nil, err4
+	}
+	v.PaymentAmount = r4
+
+	r5, err5 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.UpdatedDatetime = r5
+
+	r6, err6 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
+	return v, nil
+}
+
+func ProductToModel(input Product) (*dbgen.Product, error) {
+	v := &dbgen.Product{}
+
+	r0, err0 := converter.StringToPgtypeUUID(input.ID)
+	if err0 != nil {
+		return nil, err0
+	}
+	v.ID = r0
+
+	v.Name = input.Name
+
+	v.Description = input.Description
+
+	v.Amount = input.Amount
+
+	v.Status = input.Status
+
+	r5, err5 := converter.TimeToPgtypeTimestamptz(input.UpdatedDatetime)
+	if err5 != nil {
+		return nil, err5
+	}
+	v.UpdatedDatetime = r5
+
+	r6, err6 := converter.TimeToPgtypeTimestamptz(input.CreatedDatetime)
+	if err6 != nil {
+		return nil, err6
+	}
+	v.CreatedDatetime = r6
+
+	return v, nil
+}
+
+func Order_GetAllParamsToModel(input Order_GetAllParams) (*dbgen.Order_GetAllParams, error) {
+	v := &dbgen.Order_GetAllParams{}
 
 	v.Offset = input.Offset
 
